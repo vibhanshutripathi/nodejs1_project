@@ -1,4 +1,13 @@
-what is .env
-what is .gitignore
-db connection in node using.env file
-how to push code in repo cmd , access sharing
+const mongoose = require("mongoose");
+
+const connectDB = async () => {
+  try {
+    const conn = await mongoose.connect(process.env.MONGO_URI);
+    console.log(`MongoDB Connected properly: ${conn.connection.host}`);
+  } catch (error) {
+    console.error("Database connection failed");
+    process.exit(1);
+  }
+};
+
+module.exports = connectDB;
