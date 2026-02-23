@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const connectDB = require("./src/config/db");
+const userRoutes = require("./src/routes/userRoutes");
 
 const app = express();
 
@@ -8,6 +9,7 @@ const app = express();
 connectDB();
 
 app.use(express.json());
+app.use("/api/users", userRoutes);
 
 app.get("/", (req, res) => {
   res.send("API is running...");
