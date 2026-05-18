@@ -30,8 +30,31 @@ const userSchema = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
-  },
-  { timestamps: true }
-);
 
+    isOtpVerified: {
+        type: Boolean,
+        default: false
+    },
+
+    is_active:{
+        type:Boolean,
+        default:true
+    },
+    is_deleted:{
+        type:Boolean,
+        default:false
+      },
+    deletedAt:{
+        type:Date,
+        default:null
+      },
+    token:{
+      type:String
+    },
+    tokenExpiry:{
+      type:Date
+    }
+  },
+  { timestamps: true }, 
+);
 module.exports = mongoose.model("User", userSchema);
